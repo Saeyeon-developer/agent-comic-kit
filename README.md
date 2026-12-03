@@ -2,7 +2,7 @@
 
 > **Legacy version**
 >
-> Earlier work is now part of the legacy version. See the earlier commits for the previous workflow and its files.
+> The previous CLI-based workflow and its files are available in the [legacy snapshot](https://github.com/Saeyeon-developer/agent-comic-kit/tree/5e0e8d6b1d5a1a6e05268cac44c4722696cea3c7).
 
 ## Webtoon workflow
 
