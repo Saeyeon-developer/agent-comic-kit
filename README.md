@@ -20,9 +20,9 @@ The workflow uses the [Base Art Style prompt](.agents/skills/base-webtoon-style/
 
 > **Zero-shot example.** The artwork was generated from a storyboard and a character sheet without human feedback on the images.
 
-![Lumi enters a dessert café, spots a slice of strawberry cake, and orders it.](docs/images/lumi-dessert-cafe/01-1.png)
+![Lumi enters a dessert café, spots a slice of strawberry cake, and orders it.](example-webtoon/01-1.png)
 
-![Lumi takes the cake to a table, tries a bite, and smiles.](docs/images/lumi-dessert-cafe/01-2.png)
+![Lumi takes the cake to a table, tries a bite, and smiles.](example-webtoon/01-2.png)
 
 ## References
 
