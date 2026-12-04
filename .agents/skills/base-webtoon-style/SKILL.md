@@ -15,3 +15,4 @@ description: Apply the default art style for the vertical-scroll webtoon workflo
 
 - Use clear, vivid base colors and sharply defined cel shadows. Keep the local colors of skin, hair, and clothing distinct.
 - Work primarily with base colors and a single level of shadow. Add small, sharply defined patches of highlight color only where needed. Avoid airbrushed shading, excessive surface gloss, and volumetric rendering.
+- Draw backgrounds and props in sharp focus, with the same crisp outlines and cel shadows as the characters.

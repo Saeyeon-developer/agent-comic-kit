@@ -6,5 +6,11 @@ __pycache__/
 docs/briefs/
 .claude/agents/
 *.egg-info/
-# Example project uses a private owner character: only exported images are published (docs/images/)
+# Local secrets and personal agent notes
+.env
+CLAUDE.local.md
+# Example project uses a private owner character: only exported images are published (example-webtoon/)
 examples/
+# Generated webtoons
+/output/
+/beanbag-webtoon/
