@@ -38,14 +38,18 @@ def vertices(panel):
     return points
 
 
-def render(plan):
-    if not isinstance(plan, dict) or set(plan) - {"size", "panels"}:
-        raise ValueError("expected an object with panels and optional size")
-    size = plan.get("size", [800, 1760])
+def validate_size(size):
     if not isinstance(size, list) or len(size) != 2 or not all(
         type(n) is int and 64 <= n <= 4096 for n in size
     ):
         raise ValueError("size must be [width, height] in pixels, each 64 to 4096")
+
+
+def render(plan):
+    if not isinstance(plan, dict) or set(plan) - {"size", "panels"}:
+        raise ValueError("expected an object with panels and optional size")
+    size = plan.get("size", [800, 1760])
+    validate_size(size)
     panels = plan.get("panels")
     if not isinstance(panels, list) or not panels:
         raise ValueError("expected a nonempty panels list")
