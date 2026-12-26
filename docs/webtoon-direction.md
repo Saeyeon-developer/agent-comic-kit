@@ -1,6 +1,6 @@
 # Panel design and image generation for vertical webtoons
 
-**December 14, 2026 · Initial implementation and exploratory tests complete**
+**December 26, 2026 · Episode preparation, reading direction and phone-width review**
 
 [Production skill](../.agents/skills/build-scroll-webtoon/SKILL.md) · [Panel guide instructions](../.agents/skills/build-scroll-webtoon/references/panel-layout.md) · [Example template](../.agents/skills/build-scroll-webtoon/assets/discovery.png)
 
@@ -54,9 +54,9 @@ All four images followed the layout. Only the two with the previous page attache
 
 The original images, prompts, measurement scripts and comparison views are local to `experiments/layout-pilot-01/` and `experiments/panel-count-01/`. Both directories are excluded from Git.
 
-## Proposal · Selectable reading direction
+## Selectable reading direction
 
-**Proposed December 14, 2026. Pending implementation.** Let users choose the horizontal reading order for their audience. Keep the default independent of the language or country associated with the work.
+The [episode helper](../.agents/skills/build-scroll-webtoon/references/episode.md) and production skill use the same horizontal reading order, independent of the language or country associated with the work.
 
 | User request | Order of panels and balloons within a row |
 |---|---|
@@ -65,7 +65,13 @@ The original images, prompts, measurement scripts and comparison views are local
 
 Both modes keep vertical scrolling and top-to-bottom scene order. Carry the selected direction through storyboarding, guide design, image prompts and review. Treat text direction inside each balloon separately. Compose the artwork for the intended order and preserve the orientation of the finished image.
 
-For an acceptance test, put the café's fork and first bite on one row. The fork should appear on the left by default and on the right in RTL mode. In both layouts the reader should see the fork first, the bite second and the smile below.
+In an automatic layout, `rows: [2, 1]` places the café's fork on the left by default and on the right in RTL mode. In both layouts the reader sees the fork first, the bite second and the smile below. The [offline tests](../tests/test_episode.py) check the ordered prompts and coordinates. Explicit frames and supplied sketches stay fixed. For symmetric frames the two blank guides are identical. The numbered prompt and review overlay distinguish the actions.
+
+## Pilot 3 · A letter to the moon
+
+We tried the [rabbit courier story](moon-mail/episode.json) with the built-in GPT image tool and a new character sheet. In the first LTR page, the matte seal appeared on the left and lit up on the right. A separate RTL generation put the matte seal on the right and the glow on the left. Both kept the Korean line legible. The first trial used English action descriptions and the later RTL trial used Korean descriptions with explicit row and side labels. This is a workflow check, not a controlled comparison.
+
+The next LTR page used the same sheet, a different guide and the previous finished page. The envelope, hill, lighthouse and sunset carried across. The second shot was a full-body view instead of the requested close-up. A targeted edit corrected the shot. At a reading width of 360 px, `episode.py measure` found 81 px of near-white rows before the final moon scene on the first attempt and 87 px after the edit, short of the planned 111 px. The final sky began close to the intended 62% mark on both attempts. Check the leading and trailing edges of a pause separately.
 
 ## Further validation
 
